@@ -14,7 +14,12 @@ license-files = ["LICENSE"]
 authors = [{ name = "Gael Beard", email = "gaelgael5@gmail.com" }]
 requires-python = ">=3.10"
 dependencies = [
-    "urban-json>=0.2.1",
+    # 0.9.0 : `??` passe sous les comparaisons et les parenthèses
+    # regroupent une opération (rupture SILENCIEUSE du sens de
+    # `a ?? b == c`). Plancher relevé pour que tous les déploiements
+    # lisent un même template de la même façon ; le guide des artefacts
+    # §4 documente la priorité.
+    "urban-json>=0.9.0",
     # Importé DIRECTEMENT par urban_workflow/dsl/ (parser, visiteur,
     # expressions et le code généré). Il n'arrivait jusqu'ici que par
     # transitivité d'urban-json, qui le pince en ==4.13.2 : ça tombait

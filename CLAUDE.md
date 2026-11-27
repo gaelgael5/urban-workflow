@@ -423,9 +423,14 @@ arguments de l'action), `TemplateRegistry` GARDÉ SÉPARÉ.
   `artifacts`, `artifact_properties`, `jslt_functions` ;
   `POST /api/artifact-preview` ; vue Scripts : mode `jslt`, complétion
   `$.`/fonctions, aperçu « Produire le JSON » ; exemple « Artefacts JSON ».
-- Dialecte urban-json 0.2.1 : chemins `$.x`, pas de commentaires `//`,
-  `size`/`count`/`tostring` absents ; fonction inconnue détectée à
-  l'exécution seulement. Docs : `docs/guide-artefacts.md` (+ en).
+- Dialecte urban-json (plancher **0.9.0** depuis le 2026-11-27, était
+  0.2.1) : chemins `$.x`, pas de commentaires `//`, 210 fonctions
+  (`count` présent, `size`/`tostring` toujours absents) ; fonction
+  inconnue détectée à l'exécution seulement. Ruptures traversées
+  0.2.1→0.9.0 : `??` au-dessus des comparaisons (silencieuse — aucun
+  `??` dans nos templates, vérifié), `==` structurel sur conteneurs,
+  opérateurs sur conteneurs qui lèvent, erreurs de calcul en
+  `JsltError`. 399 tests verts sous 0.9.0 (conteneur sur test1). Docs : `docs/guide-artefacts.md` (+ en).
 
 ## Hors plan — Composants graphiques indépendants (fait, 2026-11-08)
 

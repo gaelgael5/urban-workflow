@@ -110,6 +110,12 @@ urban-json's built-in functions (`upper`, `lower`, `trim`, `format`,
 `round`, `sum`, `uuid`, `sha256`…) are available. Custom functions are added
 with `JsltLanguage(functions=registry)` (see §6).
 
+Precedence: since urban-json 0.9.0 (the minimum required version), `??`
+binds below arithmetic and **above** comparisons and logic —
+`$.x ?? "no" == "yes"` compares the completed value — and parentheses group
+a whole operation (`($.a + $.b) * 2`). For the former reading, add
+parentheses: `$.x ?? ("no" == "yes")`.
+
 A script may also be written in another language of the registry: an
 `expression` script produces a value (`@IncomingEvent.Montant * 2`), and a
 Python function registered with `add_function` returns JSON.
